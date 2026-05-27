@@ -1,0 +1,8 @@
+include: package:flutter_lints/flutter.yaml
+
+linter:
+  rules:
+    avoid_print: false        # We use print for server logs intentionally
+    prefer_const_constructors: true
+    prefer_final_fields: true
+    unnecessary_const: true

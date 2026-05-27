@@ -1,0 +1,53 @@
+name: phonelm
+description: Run GGUF LLMs on-device and expose an OpenAI-compatible API over WiFi.
+version: 1.0.0+1
+publish_to: 'none'
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # On-device GGUF inference via llama.cpp
+  llamadart: ^0.6.16
+
+  # HTTP server
+  shelf: ^1.4.2
+  shelf_router: ^1.1.4
+
+  # Large file downloads with progress
+  dio: ^5.4.3+1
+
+  # Storage paths
+  path_provider: ^2.1.3
+
+  # WiFi IP address
+  network_info_plus: ^6.0.1
+
+  # Keep screen on while serving
+  wakelock_plus: ^1.2.8
+
+  # Runtime permissions (WiFi location on Android 10+)
+  permission_handler: ^11.3.1
+
+  cupertino_icons: ^1.0.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+
+# llamadart native build config — CPU-only for reliability; Vulkan opt-in later.
+# Format: backends list per platform. "cpu" = CPU-only; no Vulkan = no crash risk.
+# See: https://pub.dev/packages/llamadart#readme-tab
+hooks:
+  user_defines:
+    llamadart:
+      llamadart_native_backends:
+        platforms:
+          android-arm64: [cpu]   # CPU-only — no Vulkan to avoid crashes on 6 GB phones
